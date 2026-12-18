@@ -1052,7 +1052,7 @@ func TestSetInvalidDefaultValueAfterModifyColumn(t *testing.T) {
 	})
 	tk.MustExec("alter table t modify column a text(100)")
 	wg.Wait()
-	require.EqualError(t, checkErr, "[ddl:1101]BLOB/TEXT/JSON column 'a' can't have a default value")
+	require.EqualError(t, checkErr, "[ddl:1101]BLOB, TEXT, GEOMETRY or JSON column 'a' can't have a default value")
 }
 
 func TestMDLTruncateTable(t *testing.T) {

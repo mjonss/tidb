@@ -576,7 +576,7 @@ func TestGeometryColumnDefault(t *testing.T) {
 	tk.MustExec("use test")
 
 	// A literal default is rejected, as for BLOB and JSON; DEFAULT NULL is accepted.
-	tk.MustGetErrMsg("create table t (g point default 'x')", "[ddl:1101]BLOB/TEXT/JSON column 'g' can't have a default value")
+	tk.MustGetErrMsg("create table t (g point default 'x')", "[ddl:1101]BLOB, TEXT, GEOMETRY or JSON column 'g' can't have a default value")
 	tk.MustGetErrCode("create table t (g point default x'00')", errno.ErrBlobCantHaveDefault)
 	tk.MustGetErrCode("create table t (g geometry default 0)", errno.ErrBlobCantHaveDefault)
 	tk.MustGetErrCode("create table t (g point srid 1 default 'x')", errno.ErrBlobCantHaveDefault)

@@ -124,7 +124,7 @@ var MySQLErrName = map[uint16]*mysql.ErrMessage{
 	ErrNoUniqueLogFile:                          mysql.Message("Can't generate a unique log-filename %-.200s.(1-999)\n", nil),
 	ErrTableNotLockedForWrite:                   mysql.Message("Table '%-.192s' was locked with a READ lock and can't be updated", nil),
 	ErrTableNotLocked:                           mysql.Message("Table '%-.192s' was not locked with LOCK TABLES", nil),
-	ErrBlobCantHaveDefault:                      mysql.Message("BLOB/TEXT/JSON column '%-.192s' can't have a default value", nil),
+	ErrBlobCantHaveDefault:                      mysql.Message("BLOB, TEXT, GEOMETRY or JSON column '%-.192s' can't have a default value", nil),
 	ErrWrongDBName:                              mysql.Message("Incorrect database name '%-.100s'", nil),
 	ErrWrongTableName:                           mysql.Message("Incorrect table name '%-.100s'", nil),
 	ErrTooBigSelect:                             mysql.Message("The SELECT would examine more than MAXJOINSIZE rows; check your WHERE and use SET SQLBIGSELECTS=1 or SET MAXJOINSIZE=# if the SELECT is okay", nil),

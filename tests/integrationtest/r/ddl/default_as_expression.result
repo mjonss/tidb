@@ -505,9 +505,9 @@ SELECT column_default, extra FROM INFORMATION_SCHEMA.COLUMNS WHERE table_schema=
 column_default	extra
 date_format(now(), _utf8mb4'%Y-%m-%d')	DEFAULT_GENERATED
 alter table t0 alter column c1 set default "xx";
-Error 1101 (42000): BLOB/TEXT/JSON column 'c1' can't have a default value
+Error 1101 (42000): BLOB, TEXT, GEOMETRY or JSON column 'c1' can't have a default value
 alter table t1 alter column c1 set default "xx";
-Error 1101 (42000): BLOB/TEXT/JSON column 'c1' can't have a default value
+Error 1101 (42000): BLOB, TEXT, GEOMETRY or JSON column 'c1' can't have a default value
 alter table t2 alter column c1 set default 'y';
 alter table t3 alter column c1 set default 'n';
 INSERT INTO t0 values (2, DEFAULT);

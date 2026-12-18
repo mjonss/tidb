@@ -129,7 +129,7 @@ var MySQLErrName = map[uint16]*ErrMessage{
 	ErrNoUniqueLogFile:                          Message("Can't generate a unique log-filename %-.200s.(1-999)\n", nil),
 	ErrTableNotLockedForWrite:                   Message("Table '%-.192s' was locked with a READ lock and can't be updated", nil),
 	ErrTableNotLocked:                           Message("Table '%-.192s' was not locked with LOCK TABLES", nil),
-	ErrBlobCantHaveDefault:                      Message("BLOB/TEXT/JSON column '%-.192s' can't have a default value", nil),
+	ErrBlobCantHaveDefault:                      Message("BLOB, TEXT, GEOMETRY or JSON column '%-.192s' can't have a default value", nil),
 	ErrWrongDBName:                              Message("Incorrect database name '%-.100s'", nil),
 	ErrWrongTableName:                           Message("Incorrect table name '%-.100s'", nil),
 	ErrTooBigSelect:                             Message("The SELECT would examine more than MAXJOINSIZE rows; check your WHERE and use SET SQLBIGSELECTS=1 or SET MAXJOINSIZE=# if the SELECT is okay", nil),

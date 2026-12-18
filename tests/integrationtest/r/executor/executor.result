@@ -1577,11 +1577,11 @@ select a->'$.a[2].aa' as x, a->>'$.b' as y from test_json having x is not null o
 x	y
 "bb"	true
 create table test_bad_json(a json default '{}');
-Error 1101 (42000): BLOB/TEXT/JSON column 'a' can't have a default value
+Error 1101 (42000): BLOB, TEXT, GEOMETRY or JSON column 'a' can't have a default value
 create table test_bad_json(a blob default 'hello');
-Error 1101 (42000): BLOB/TEXT/JSON column 'a' can't have a default value
+Error 1101 (42000): BLOB, TEXT, GEOMETRY or JSON column 'a' can't have a default value
 create table test_bad_json(a text default 'world');
-Error 1101 (42000): BLOB/TEXT/JSON column 'a' can't have a default value
+Error 1101 (42000): BLOB, TEXT, GEOMETRY or JSON column 'a' can't have a default value
 create table test_bad_json(id int, a json, key (a));
 Error 3152 (42000): JSON column 'a' cannot be used in key specification.
 select CAST('3' AS JSON), CAST('{}' AS JSON), CAST(null AS JSON);

@@ -818,7 +818,7 @@ Can't DROP '%-.192s'; check that column/key exists
 
 ["ddl:1101"]
 error = '''
-BLOB/TEXT/JSON column '%-.192s' can't have a default value
+BLOB, TEXT, GEOMETRY or JSON column '%-.192s' can't have a default value
 '''
 
 ["ddl:1102"]
